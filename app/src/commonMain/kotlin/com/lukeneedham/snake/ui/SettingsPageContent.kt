@@ -50,7 +50,7 @@ internal fun SettingsPageContent(
         BasicText(
             text = stringResource(Res.string.settings_title),
             style = TextStyle(
-                color = theme.onBackground,
+                color = theme.textPrimary,
                 fontFamily = theme.fontFamily,
                 fontSize = 24.sp,
                 lineHeight = 32.sp,
@@ -70,7 +70,7 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BasicText(
             text = stringResource(Res.string.sprint_side_title),
-            style = TextStyle(color = theme.onBackground, fontFamily = theme.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(color = theme.textPrimary, fontFamily = theme.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             for (side in SprintSide.entries) {
@@ -78,7 +78,7 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
                 BasicText(
                     text = stringResource(if (side == SprintSide.Left) Res.string.sprint_side_left else Res.string.sprint_side_right),
                     style = TextStyle(
-                        color = if (isSelected) theme.onPrimary else theme.onSurface,
+                        color = if (isSelected) theme.onAccent else theme.onCard,
                         fontFamily = theme.fontFamily,
                         fontSize = 14.sp,
                         lineHeight = 20.sp,
@@ -87,7 +87,7 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) theme.primary else theme.surface)
+                        .background(if (isSelected) theme.accent else theme.card)
                         .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(side) })
                         .padding(horizontal = 24.dp, vertical = 14.dp),
                 )
