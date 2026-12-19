@@ -1,0 +1,9 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj24of7Nv1ZrmzeAA3bW",
+  "description": "`Preview` of `GameScene` is wrapped in `AppTheme`, which the `conventions` job's `preview-app-theme` rule checks for.\n\nPreview only: nothing changes in the app.",
+  "testing": [
+    "Nothing in the installed app changes, because only the preview in Android Studio is touched: check that the `conventions` job of this PR passes.",
+    "Open `GameScene.kt` in Android Studio and check that the `Preview` still shows the title screen."
+  ]
+}
