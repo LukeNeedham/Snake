@@ -42,7 +42,7 @@ internal fun SettingsPageContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(theme.background)
+            .background(theme.colors.background)
             .safeDrawingPadding()
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -50,8 +50,8 @@ internal fun SettingsPageContent(
         BasicText(
             text = stringResource(Res.string.settings_title),
             style = TextStyle(
-                color = theme.textPrimary,
-                fontFamily = theme.fontFamily,
+                color = theme.colors.textPrimary,
+                fontFamily = theme.typefaces.body,
                 fontSize = 24.sp,
                 lineHeight = 32.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -70,7 +70,7 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BasicText(
             text = stringResource(Res.string.sprint_side_title),
-            style = TextStyle(color = theme.textPrimary, fontFamily = theme.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(color = theme.colors.textPrimary, fontFamily = theme.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             for (side in SprintSide.entries) {
@@ -78,8 +78,8 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
                 BasicText(
                     text = stringResource(if (side == SprintSide.Left) Res.string.sprint_side_left else Res.string.sprint_side_right),
                     style = TextStyle(
-                        color = if (isSelected) theme.onAccent else theme.onCard,
-                        fontFamily = theme.fontFamily,
+                        color = if (isSelected) theme.colors.onAccent else theme.colors.onCard,
+                        fontFamily = theme.typefaces.body,
                         fontSize = 14.sp,
                         lineHeight = 20.sp,
                         fontWeight = FontWeight.Medium,
@@ -87,7 +87,7 @@ private fun SprintSideSetting(selected: SprintSide, onSelect: (SprintSide) -> Un
                     modifier = Modifier
                         .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isSelected) theme.accent else theme.card)
+                        .background(if (isSelected) theme.colors.accent else theme.colors.card)
                         .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(side) })
                         .padding(horizontal = 24.dp, vertical = 14.dp),
                 )
