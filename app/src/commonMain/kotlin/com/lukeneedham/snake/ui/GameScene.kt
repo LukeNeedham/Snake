@@ -31,6 +31,7 @@ import com.lukeneedham.snake.render.createFrontGrass
 import com.lukeneedham.snake.render.createSealPatch
 import com.lukeneedham.snake.render.drawScene
 import com.lukeneedham.snake.render.presentScene
+import com.lukeneedham.snake.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /**
@@ -177,10 +178,12 @@ private class OverlayTouch(val target: PressTarget, private var lastX: Float) {
 @Preview
 @Composable
 private fun Preview() {
-    GameScene(
-        world = GameWorld(Arena(108f, 240f)),
-        texts = sceneTexts(score = 0, bestScore = 0, isNewBest = false),
-        onPress = { _, _ -> },
-        onRelease = {},
-    )
+    AppTheme {
+        GameScene(
+            world = GameWorld(Arena(108f, 240f)),
+            texts = sceneTexts(score = 0, bestScore = 0, isNewBest = false),
+            onPress = { _, _ -> },
+            onRelease = {},
+        )
+    }
 }
