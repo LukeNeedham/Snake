@@ -90,13 +90,15 @@ class PowerUpTest {
 
     @Test
     fun aSneakySnakeIsNotNoticedByAMouseFromAsFarAway() {
-        val mouse = Critter.Mouse(1, arena.centerX, arena.centerY, lifetime = 100f)
-        // A mouse looks to the right, and a snake 20 units away is closer than it notices normally
+        // A mouse looks to the right, and a snake 20 units away is closer than it notices normally. Two mice, one for each snake: a mouse
+        // turns to look the other way as soon as it starts to stand and look around, so the same mouse would no longer see the head.
         val head = Vec2(arena.centerX + 20f, arena.centerY)
-        mouse.update(dt, arena, Random(1), head, SnakeAura(noticeScale = PowerUpTuning.sneakyNoticeFactor))
-        assertFalse(mouse.isFleeing)
-        mouse.update(dt, arena, Random(1), head)
-        assertTrue(mouse.isFleeing)
+        val mouseOfTheSneakySnake = Critter.Mouse(1, arena.centerX, arena.centerY, lifetime = 100f)
+        mouseOfTheSneakySnake.update(dt, arena, Random(1), head, SnakeAura(noticeScale = PowerUpTuning.sneakyNoticeFactor))
+        assertFalse(mouseOfTheSneakySnake.isFleeing)
+        val mouseOfTheNormalSnake = Critter.Mouse(2, arena.centerX, arena.centerY, lifetime = 100f)
+        mouseOfTheNormalSnake.update(dt, arena, Random(1), head)
+        assertTrue(mouseOfTheNormalSnake.isFleeing)
     }
 
     private val cheeseAura = SnakeAura(attractsMice = true)
