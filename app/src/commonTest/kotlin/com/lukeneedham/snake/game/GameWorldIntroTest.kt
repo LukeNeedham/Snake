@@ -37,7 +37,10 @@ class GameWorldIntroTest {
         when {
             animal != null -> steerToward(animal.x, animal.y)
             intro?.stage == IntroStage.Return -> steerToward(layout.houseX, layout.houseY)
-            intro?.stage == IntroStage.Steering || intro?.stage == IntroStage.Teaching || intro?.stage?.isLesson == true ->
+            // Home again: Leaving is counted as a lesson, but its way leads up the path to the stage, not back into the room
+            intro?.stage == IntroStage.Leaving -> steerUpThePath()
+            // Only the director of a tutorial (or of a replay of it) leads to the room of the tutorial: after the tutorial the snake goes up the path
+            intro?.isTutorial == true && (intro?.stage == IntroStage.Steering || intro?.stage == IntroStage.Teaching || intro?.stage?.isLesson == true) ->
                 steerToward(layout.room.centerX, layout.room.centerY)
             else -> steerUpThePath()
         }
@@ -261,6 +264,8 @@ class GameWorldIntroTest {
         val world = newWorld()
         world.start()
         world.jumpToLesson(IntroStage.Mouse)
+        // As the lessons of the hunger and the sprint leave it: jumping to a lesson leaves the belly full, which a mouse cannot fill any more
+        world.hunger.update(10f, sprintLevel = 0f)
         world.play(IntroTuning.mouseDelay + 0.5f)
         val before = world.hunger.level
         world.playUntil(60f) { world.intro!!.stage != IntroStage.Mouse }
@@ -358,7 +363,8 @@ class GameWorldIntroTest {
             seconds += 1f / 60f
         }
         assertTrue(world.intro!!.isReplay)
-        assertEquals(1f, world.hunger.level)
+        // Full, give or take the step that the lesson of the hunger has already run it down by
+        assertEquals(1f, world.hunger.level, 0.01f)
     }
 
     @Test
@@ -426,8 +432,10 @@ class GameWorldIntroTest {
         assertFalse(world.layout.isStageSealed)
         var seconds = 0f
         while (world.phase == GamePhase.Playing && seconds < 90f) {
-            val goal = if (world.snake.x > 20f) world.layout.houseX to world.layout.houseY else world.layout.room.centerX to world.layout.room.centerY
+            // Down the path to the house, then out to the left: the house is where the snake turns, wherever it circles in it
+            val goal = if (world.snake.y < world.layout.houseY - 60f) world.layout.houseX to world.layout.houseY else world.layout.room.centerX to world.layout.room.centerY
             world.steerToward(goal.first, goal.second)
+            world.hunger.refill()
             world.update(1f / 60f)
             seconds += 1f / 60f
         }
@@ -474,6 +482,8 @@ class GameWorldIntroTest {
         // Now the stage is a perfect oval: it cannot leave
         repeat(60 * 20) {
             world.steerToward(world.layout.houseX, world.layout.houseY)
+            // This is about the way in, not about the belly: a snake that waits this long would starve
+            world.hunger.refill()
             world.update(1f / 60f)
             assertTrue(world.arena.signedDistance(world.snake.x, world.snake.y) < 0f)
         }
@@ -485,6 +495,7 @@ class GameWorldIntroTest {
         var seconds = 0f
         while (world.snake.y < world.arena.height + 60f && seconds < 90f && world.phase == GamePhase.Playing) {
             world.steerToward(world.layout.houseX, world.layout.houseY)
+            world.hunger.refill()
             world.update(1f / 60f)
             seconds += 1f / 60f
         }

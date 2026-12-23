@@ -16,11 +16,21 @@ class IntroDirectorTest {
         }
     }
 
+    /**
+     * Plays on until the director is in [target]. Every part restarts its own clock and a step of 0.05 does not divide the length of a part
+     * in a float, so each part can take one step more than its length: a fixed total of seconds would stop one part too early.
+     */
+    private fun IntroDirector.playUntil(target: IntroStage) {
+        var steps = 0
+        while (stage != target && steps++ < 10_000) update(0.05f)
+        assertEquals(target, stage)
+    }
+
     /** A director that has been woken and has played all of the story, and is waiting for the tap that turns the snake. */
     private fun taughtDirector(): IntroDirector {
         val director = IntroDirector()
         director.wake()
-        director.play(IntroTuning.wakeSeconds + IntroTuning.tasteSeconds + IntroTuning.rumbleSeconds + IntroTuning.thinkSeconds + IntroTuning.popSeconds + 0.1f)
+        director.playUntil(IntroStage.Teaching)
         return director
     }
 
@@ -116,7 +126,8 @@ class IntroDirectorTest {
     fun theBubblesComeUpOneAfterTheOther() {
         val director = IntroDirector()
         director.wake()
-        director.play(IntroTuning.wakeSeconds + IntroTuning.tasteSeconds + IntroTuning.rumbleSeconds + 0.1f)
+        director.playUntil(IntroStage.Thinking)
+        director.play(0.1f)
         assertEquals(IntroStage.Thinking, director.stage)
         assertTrue(director.bubbleGrowth(0) > 0f)
         assertEquals(0f, director.bubbleGrowth(1))

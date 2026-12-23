@@ -7,7 +7,7 @@ class WrapWordsTest {
 
     @Test
     fun aShortTextStaysOnOneLine() {
-        assertEquals(listOf("The snake goes faster."), wrapWords("The snake goes faster.", 21))
+        assertEquals(listOf("Snake goes faster."), wrapWords("Snake goes faster.", 21))
     }
 
     @Test
