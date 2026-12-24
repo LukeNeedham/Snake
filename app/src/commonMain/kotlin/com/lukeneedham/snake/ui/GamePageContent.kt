@@ -12,7 +12,7 @@ import com.lukeneedham.snake.game.MenuItem
 import com.lukeneedham.snake.game.PressTarget
 import com.lukeneedham.snake.render.GrassPalette
 import com.lukeneedham.snake.ui.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * All of the page's UI: the game scene, which draws its own buttons in pixel art. A press on the settings button of the menu
