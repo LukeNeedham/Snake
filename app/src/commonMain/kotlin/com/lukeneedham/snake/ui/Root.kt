@@ -3,13 +3,13 @@ package com.lukeneedham.snake.ui
 import androidx.compose.runtime.Composable
 import com.lukeneedham.snake.ui.theme.AppTheme
 import com.lukeneedham.snake.ui.theme.toDebugTheme
-import com.lukeneedham.common.ui.ProvideDebugSettings
+import com.lukeneedham.common.ui.DebugRoot
 
 /** The one composable `MainActivity` calls: everything the UI sits in, then the navigation. */
 @Composable
 fun Root() {
     AppTheme {
-        ProvideDebugSettings(theme = AppTheme.current.toDebugTheme()) {
+        DebugRoot(theme = AppTheme.current.toDebugTheme()) {
             AppNavigation()
         }
     }
