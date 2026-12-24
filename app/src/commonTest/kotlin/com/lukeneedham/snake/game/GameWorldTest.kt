@@ -161,7 +161,7 @@ class GameWorldTest {
             if (greedy) world.applyPowerDown(ToadKind.Red)
             world.placeMouseInFrontOfTheMouth()
             repeat(30) { world.update(1f / 60f) }
-            assertEquals(1, world.score)
+            assertEquals(ScoreTuning.mouse, world.score)
             return world.hunger.level
         }
         assertTrue(hungerAfterAMouse(greedy = true) < hungerAfterAMouse(greedy = false))
