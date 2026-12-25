@@ -32,7 +32,7 @@ import com.lukeneedham.snake.render.createSealPatch
 import com.lukeneedham.snake.render.drawScene
 import com.lukeneedham.snake.render.presentScene
 import com.lukeneedham.snake.ui.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * The game itself: the world is drawn into a small bitmap at one unit per art pixel, then scaled up without smoothing. Every
